@@ -8,8 +8,15 @@ FIX  := ./rgbfix.exe
 GFX  := ./rgbgfx.exe
 
 ROM    := Game.gb
-OBJECT := Game.o
-SOURCE := Game.asm
+
+ASM_SOURCES := Game.asm \
+               scripts/ShadowOam.asm \
+			   scripts/Object.asm \
+			   scripts/Update.asm \
+			   scripts/Map.asm \
+			   scripts/Mem.asm
+			   
+OBJECTS := $(ASM_SOURCES:.asm=.o)
 
 RESOURCE_DIR := resources
 BUILD_DIR    := build/resources
@@ -62,15 +69,15 @@ $(BUILD_DIR)/%.attrmap: $(RESOURCE_DIR)/%.attrmap
 # Assemble
 # ==========================================
 
-$(OBJECT): $(SOURCE) hardware.inc $(RESOURCE_FILES)
-	$(ASM) -o $@ $(SOURCE)
+%.o: %.asm hardware.inc
+	$(ASM) -o $@ $<
 
 # ==========================================
 # Link and fix ROM
 # ==========================================
 
-$(ROM): $(OBJECT)
-	$(LINK) -o $@ $(OBJECT)
+$(ROM): $(OBJECTS)
+	$(LINK) -o $@ $(OBJECTS)
 	$(FIX) -v -p 0xFF -c $@
 
 # ==========================================
