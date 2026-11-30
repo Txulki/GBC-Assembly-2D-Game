@@ -89,14 +89,14 @@ EntryPoint:
 ;LOAD OBJ IMAGE
 ;---------------
     ; Copy the paddle tile
-    ld de, Paddle
+    ld de, PlayerAssets
     ld hl, $8000
-    ld bc, PaddleEnd - Paddle
+    ld bc, PlayerAssetsEnd - PlayerAssets
 	call MemCopy ;@params de: Source, hl: Destination, bc: Length
 
     ; Combine flag constants defined in hardware.inc into a single value with logical ORs and load it into A
     ; Note that some of these constants (LCDC_OBJ_OFF, LCDC_WIN_OFF) are zero, but are included for clarity
-    ld a, LCDC_ON | LCDC_BG_ON | LCDC_OBJ_ON | LCDC_WIN_OFF
+    ld a, LCDC_ON | LCDC_BG_ON | LCDC_OBJ_ON | LCDC_WIN_OFF | LCDC_OBJ_16
     ldh [rLCDC], a      ; Enable and configure the LCD to show the background
 	
 	;Initialize display registers

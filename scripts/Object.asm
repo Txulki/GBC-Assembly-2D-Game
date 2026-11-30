@@ -55,6 +55,7 @@ NewObject::
 	ld[hli], a
 	ld a, d 
 	ld [hli], a ;TileID = 0
+	xor a 
 	ld[hli], a ;Obj attributes = 0
 	ret 
 
@@ -100,17 +101,3 @@ GetObjectMemoryAddressFromId::
 	ld e, a  
 	add hl, de ;[wShadowOAM + 4*a] = Start address of object
 	ret
-	
-	
-SECTION "ObjectGraphics", ROM0
-
-Paddle::
-    dw `13333331
-    dw `30000003
-    dw `10000001
-    dw `30000003
-    dw `10000001
-    dw `30000003
-    dw `10000001
-    dw `33333333
-PaddleEnd::

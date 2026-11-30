@@ -1,5 +1,5 @@
 SUMMARY:
-	ROM0: 1486 bytes used / 14898 free
+	ROM0: 1599 bytes used / 14785 free
 	WRAM0: 208 bytes used / 3888 free
 	HRAM: 8 bytes used / 119 free
 
@@ -9,29 +9,23 @@ ROM0 bank #0:
 	         $0014 = LoadTilemap.tilemapLoop
 	         $0016 = LoadTilemap.rowLoop
 	         $0026 = SetScroll
-	SECTION: $002d-$003c ($0010 bytes) ["ObjectGraphics"]
-	         $002d = Paddle
-	         $003d = PaddleEnd
-	EMPTY: $003d-$003f ($0003 bytes)
+	SECTION: $002d-$0036 ($000a bytes) ["MemoryManagement"]
+	         $002d = MemCopy
+	EMPTY: $0037-$003f ($0009 bytes)
 	SECTION: $0040-$0046 ($0007 bytes) ["VBlank Interruption"]
 	         $0040 = VBlankInterrupt
-	SECTION: $0047-$00a8 ($0062 bytes) ["ColorPalettes"]
-	         $0047 = SetupBgPalettes
-	         $006c = SetupObjPalettes
-	         $0091 = ClearBGAttributes
-	         $009c = ClearBGAttributes.loop
-	         $00a5 = ClearBGAttributes.done
-	SECTION: $00a9-$00f7 ($004f bytes) ["ObjectFunctions"]
-	         $00a9 = ClearOam
-	         $00b0 = ClearOam.clearLoop
-	         $00b5 = ClearObjectUsageArray
-	         $00bc = ClearObjectUsageArray.objectUsageLoop
-	         $00c1 = NewObject
-	         $00d8 = BookOamSlot
-	         $00dd = BookOamSlot.findLoop
-	         $00e8 = BookOamSlot.found
-	         $00ee = GetObjectMemoryAddressFromId
-	EMPTY: $00f8-$00ff ($0008 bytes)
+	SECTION: $0047-$00c6 ($0080 bytes) ["PlayerGraphics"]
+	         $0047 = PlayerAssets
+	         $00c7 = PlayerAssetsEnd
+	SECTION: $00c7-$00e7 ($0021 bytes) ["OAM DMA routine"]
+	         $00c7 = ClearShadowOAM
+	         $00cd = ClearShadowOAM.loop
+	         $00d2 = CopyDMARoutine
+	         $00d9 = CopyDMARoutine.copy
+	         $00e0 = DMARoutine
+	         $00e4 = DMARoutine.wait
+	         $00e8 = DMARoutineEnd
+	EMPTY: $00e8-$00ff ($0018 bytes)
 	SECTION: $0100-$01d5 ($00d6 bytes) ["Header"]
 	         $0150 = EntryPoint
 	         $016c = EntryPoint.waitVBlank
@@ -63,23 +57,29 @@ ROM0 bank #0:
 	         $0515 = CollisionCheck.movingDown
 	         $0517 = CollisionCheck.checkVertical
 	         $055f = EndVBlankHandler
-	SECTION: $0569-$05ad ($0045 bytes) ["InputController"]
-	         $0569 = GetKeys
-	         $0589 = GetKeys.onenibble
-	         $0596 = GetKeys.knownret
-	         $0597 = GetTileAddrFromPos
-	SECTION: $05ae-$05ce ($0021 bytes) ["OAM DMA routine"]
-	         $05ae = ClearShadowOAM
-	         $05b4 = ClearShadowOAM.loop
-	         $05b9 = CopyDMARoutine
-	         $05c0 = CopyDMARoutine.copy
-	         $05c7 = DMARoutine
-	         $05cb = DMARoutine.wait
-	         $05cf = DMARoutineEnd
-	SECTION: $05cf-$05d8 ($000a bytes) ["MemoryManagement"]
-	         $05cf = MemCopy
-	EMPTY: $05d9-$3fff ($3a27 bytes)
-	TOTAL EMPTY: $3a32 bytes
+	SECTION: $0569-$05ca ($0062 bytes) ["ColorPalettes"]
+	         $0569 = SetupBgPalettes
+	         $058e = SetupObjPalettes
+	         $05b3 = ClearBGAttributes
+	         $05be = ClearBGAttributes.loop
+	         $05c7 = ClearBGAttributes.done
+	SECTION: $05cb-$061a ($0050 bytes) ["ObjectFunctions"]
+	         $05cb = ClearOam
+	         $05d2 = ClearOam.clearLoop
+	         $05d7 = ClearObjectUsageArray
+	         $05de = ClearObjectUsageArray.objectUsageLoop
+	         $05e3 = NewObject
+	         $05fb = BookOamSlot
+	         $0600 = BookOamSlot.findLoop
+	         $060b = BookOamSlot.found
+	         $0611 = GetObjectMemoryAddressFromId
+	SECTION: $061b-$065f ($0045 bytes) ["InputController"]
+	         $061b = GetKeys
+	         $063b = GetKeys.onenibble
+	         $0648 = GetKeys.knownret
+	         $0649 = GetTileAddrFromPos
+	EMPTY: $0660-$3fff ($39a0 bytes)
+	TOTAL EMPTY: $39c1 bytes
 
 WRAM0 bank #0:
 	SECTION: $c000-$c09f ($00a0 bytes) ["Shadow OAM"]
