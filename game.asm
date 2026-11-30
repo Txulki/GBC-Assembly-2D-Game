@@ -55,18 +55,14 @@ EntryPoint:
 	
 	;Create player
 	call BookOamSlot ;a = index, hl = mem
+	ld [wPlayerObjectId], a ;Player object id set
+	
 	ld b, 60 
 	ld c, 100
 	ld d, 0
 	call NewObject 
 	
-	; Copy tiles to VRAM
-	ld de, TileData		
-	ld hl, STARTOF(VRAM) + $1000	;Load the destination address in VRAM 
-	ld bc, TileData.end - TileData 	;Load number of bytes to copy (2*16)
-	
-	call MemCopy ;@params de: Source, hl: Destination, bc: Length
-
+	call LoadTilemap
 	call SetScroll
 
 .tilemapLoop

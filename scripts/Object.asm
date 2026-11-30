@@ -81,10 +81,26 @@ BookOamSlot::
 .found
 	;Book the slot 
 	ld a, 1 
+	dec hl  
 	ld [hl], a 
 	
 	ld a, c 
 	ret 
+	
+;Get object memory address
+; @param a: object id 
+; @destroys: a, de, hl
+; @returns hl: Get object address 
+GetObjectMemoryAddressFromId::
+	ld hl, wShadowOAM ;Load start of ShadowOAM
+	;A * 4 since an object is four bytes
+	add a
+	add a 
+	ld d, 0
+	ld e, a  
+	add hl, de ;[wShadowOAM + 4*a] = Start address of object
+	ret
+	
 	
 SECTION "ObjectGraphics", ROM0
 
@@ -98,4 +114,3 @@ Paddle::
     dw `10000001
     dw `33333333
 PaddleEnd::
-

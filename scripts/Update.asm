@@ -76,13 +76,19 @@ CollisionCheck:
 .checkHorizontal:
 
 	push bc 
-	ld hl, STARTOF(OAM) 
+	
+	;get into hl the start of the player's object id in the shadowOam
+	ld a, [wPlayerObjectId]
+	push de 
+	call GetObjectMemoryAddressFromId
+	pop de 
 
 	;En a cargamos la posición actual 
 	ld a, [hli]
 	sub 16
 	ld c, a 
 	
+	push hl
 	ld a, [hl]
 	sub d 
 	add a, b ;Here we add the horizontal speed
@@ -90,36 +96,49 @@ CollisionCheck:
 	
 	;Obtain the tile we would move to with the horizontal speed
 	call GetTileAddrFromPos 
-	pop bc
 	ld a, [hl]
 	cp 0 
-	
+	pop hl 
+	pop bc
 	jr nz, .vertical ;If the tile is not 0 for now it is a collision
 	;Move
 	
-	ld a, [STARTOF(OAM) + 1]
+	ld a, [hl]
 	add a, b 
 	
 	cp 7 
 	jr z, .vertical
 	cp 161
 	jr z, .vertical 
-	ld [STARTOF(OAM) + 1], a
+	ld [hl], a
 	
 	
 
 .vertical:
 	;Check if vertical speed is not 0
 	ld a , c
-	or a
-	jr z, EndVBlankHandler
+	cp 1 
+	jr c, EndVBlankHandler
+	jr z, .movingDown
 	
+.movingUp:
+	ld d, 16
+	jr .checkVertical
+.movingDown:
+	ld d, 11
+	
+.checkVertical:
 	;CHECK PRIMERA ESQUINA ABAJO INFERIOR
 	push bc 
-	ld hl, STARTOF(OAM)
 	
+	ld a, [wPlayerObjectId]
+	push de 
+	call GetObjectMemoryAddressFromId
+	pop de 
+	
+	push hl 
 	ld a, [hli]
-	sub 16
+	sub d
 	add a, c 
 	ld c, a 
 	
@@ -127,13 +146,17 @@ CollisionCheck:
 	sub 8
 	ld b, a
 	
+	push de 
 	call GetTileAddrFromPos 
-	pop bc
+	pop de 
+
 	ld a, [hl]
 	cp 0
+	pop hl 
+	pop bc
 	jr nz, EndVBlankHandler 
 	
-	ld a, [STARTOF(OAM)]
+	ld a, [hl]
 	add a, c 
 	
 	cp 15
@@ -143,31 +166,33 @@ CollisionCheck:
 	
 	;CHECK SEGUNDA ESQUINA ABAJO IZQUIERDA
 	push bc 
-	ld hl, STARTOF(OAM)
 	
+	push hl
 	ld a, [hli]
-	sub 16
+	sub d
 	add a, c 
 	ld c, a 
 	
 	ld a, [hl]
 	sub 1
 	ld b, a
-	
+	dec hl 
+ 
 	call GetTileAddrFromPos 
-	pop bc
 	ld a, [hl]
 	cp 0
+	pop hl
+	pop bc
 	jr nz, EndVBlankHandler 
 	
-	ld a, [STARTOF(OAM)]
+	ld a, [hl]
 	add a, c 
 	
 	cp 15
 	jr z, EndVBlankHandler 
 	cp 158
 	jr z, EndVBlankHandler
-	ld [STARTOF(OAM)], a
+	ld [hl], a
 		
 EndVBlankHandler:
 	ld a, HIGH(wShadowOAM)

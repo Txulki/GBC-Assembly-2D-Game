@@ -1,0 +1,106 @@
+SUMMARY:
+	ROM0: 1486 bytes used / 14898 free
+	WRAM0: 208 bytes used / 3888 free
+	HRAM: 8 bytes used / 119 free
+
+ROM0 bank #0:
+	SECTION: $0000-$002c ($002d bytes) ["MapLoading"]
+	         $0000 = LoadTilemap
+	         $0014 = LoadTilemap.tilemapLoop
+	         $0016 = LoadTilemap.rowLoop
+	         $0026 = SetScroll
+	SECTION: $002d-$003c ($0010 bytes) ["ObjectGraphics"]
+	         $002d = Paddle
+	         $003d = PaddleEnd
+	EMPTY: $003d-$003f ($0003 bytes)
+	SECTION: $0040-$0046 ($0007 bytes) ["VBlank Interruption"]
+	         $0040 = VBlankInterrupt
+	SECTION: $0047-$00a8 ($0062 bytes) ["ColorPalettes"]
+	         $0047 = SetupBgPalettes
+	         $006c = SetupObjPalettes
+	         $0091 = ClearBGAttributes
+	         $009c = ClearBGAttributes.loop
+	         $00a5 = ClearBGAttributes.done
+	SECTION: $00a9-$00f7 ($004f bytes) ["ObjectFunctions"]
+	         $00a9 = ClearOam
+	         $00b0 = ClearOam.clearLoop
+	         $00b5 = ClearObjectUsageArray
+	         $00bc = ClearObjectUsageArray.objectUsageLoop
+	         $00c1 = NewObject
+	         $00d8 = BookOamSlot
+	         $00dd = BookOamSlot.findLoop
+	         $00e8 = BookOamSlot.found
+	         $00ee = GetObjectMemoryAddressFromId
+	EMPTY: $00f8-$00ff ($0008 bytes)
+	SECTION: $0100-$01d5 ($00d6 bytes) ["Header"]
+	         $0150 = EntryPoint
+	         $016c = EntryPoint.waitVBlank
+	         $019f = EntryPoint.tilemapLoop
+	         $01a1 = EntryPoint.rowLoop
+	         $01d3 = LoopForever
+	SECTION: $01d6-$049d ($02c8 bytes) ["MapGraphics"]
+	         $01d6 = TileData
+	         $0336 = TileData.end
+	         $0336 = TilemapData
+	         $049e = TilemapDataEnd
+	SECTION: $049e-$0568 ($00cb bytes) ["VBlank Handler"]
+	         $049e = VBlankHandler
+	         $04b6 = CheckLeft
+	         $04bd = Left
+	         $04be = CheckRight
+	         $04c5 = Right
+	         $04c6 = CheckUp
+	         $04cd = Up
+	         $04ce = CheckDown
+	         $04d5 = Down
+	         $04d6 = CollisionCheck
+	         $04d6 = CollisionCheck.horizontal
+	         $04dd = CollisionCheck.movingLeft
+	         $04e1 = CollisionCheck.movingRight
+	         $04e3 = CollisionCheck.checkHorizontal
+	         $050a = CollisionCheck.vertical
+	         $0511 = CollisionCheck.movingUp
+	         $0515 = CollisionCheck.movingDown
+	         $0517 = CollisionCheck.checkVertical
+	         $055f = EndVBlankHandler
+	SECTION: $0569-$05ad ($0045 bytes) ["InputController"]
+	         $0569 = GetKeys
+	         $0589 = GetKeys.onenibble
+	         $0596 = GetKeys.knownret
+	         $0597 = GetTileAddrFromPos
+	SECTION: $05ae-$05ce ($0021 bytes) ["OAM DMA routine"]
+	         $05ae = ClearShadowOAM
+	         $05b4 = ClearShadowOAM.loop
+	         $05b9 = CopyDMARoutine
+	         $05c0 = CopyDMARoutine.copy
+	         $05c7 = DMARoutine
+	         $05cb = DMARoutine.wait
+	         $05cf = DMARoutineEnd
+	SECTION: $05cf-$05d8 ($000a bytes) ["MemoryManagement"]
+	         $05cf = MemCopy
+	EMPTY: $05d9-$3fff ($3a27 bytes)
+	TOTAL EMPTY: $3a32 bytes
+
+WRAM0 bank #0:
+	SECTION: $c000-$c09f ($00a0 bytes) ["Shadow OAM"]
+	         $c000 = wShadowOAM
+	SECTION: $c0a0-$c0c7 ($0028 bytes) ["ObjectVariables"]
+	         $c0a0 = wObjectUsage
+	SECTION: $c0c8-$c0c9 ($0002 bytes) ["InputVariables"]
+	         $c0c8 = wCurKeys
+	         $c0c9 = wNewKeys
+	SECTION: $c0ca-$c0ca ($0001 byte) ["PlayerVariables"]
+	         $c0ca = wPlayerObjectId
+	SECTION: $c0cb-$c0cb ($0001 byte) ["Counter"]
+	         $c0cb = wFrameCounter
+	EMPTY: $c0cc-$c0ff ($0034 bytes)
+	SECTION: $c100-$c103 ($0004 bytes) ["OAM Vars"]
+	         $c100 = player
+	EMPTY: $c104-$cfff ($0efc bytes)
+	TOTAL EMPTY: $0f30 bytes
+
+HRAM bank #0:
+	SECTION: $ff80-$ff87 ($0008 bytes) ["OAM DMA"]
+	         $ff80 = hOAMDMA
+	EMPTY: $ff88-$fffe ($0077 bytes)
+	TOTAL EMPTY: $0077 bytes
