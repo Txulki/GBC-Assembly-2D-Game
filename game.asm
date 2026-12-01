@@ -51,16 +51,18 @@ EntryPoint:
 	;Clear the OAM
 	call ClearOam
 	call ClearObjectUsageArray
+	call ClearGameObjectSlots
 	call ClearShadowOAM
 	
 	;Create player
+	call NewGameObject
 	call BookOamSlot ;a = index, hl = mem
 	ld [wPlayerObjectId], a ;Player object id set
 	
 	ld b, 60 
 	ld c, 100
 	ld d, 0
-	call NewObject 
+	call NewShadowObject 
 	
 	call LoadTilemap
 	call SetScroll

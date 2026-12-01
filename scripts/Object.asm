@@ -37,7 +37,7 @@ ClearObjectUsageArray::
 ; @destroys a, hl 
 ; @preserves bc, de 
 ; @returns 
-NewObject::
+NewShadowObject::
 	push bc 
 	add a 
 	add a 

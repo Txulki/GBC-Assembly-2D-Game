@@ -16,7 +16,10 @@ ASM_SOURCES := Game.asm \
                scripts/Update.asm \
                scripts/Map.asm \
                scripts/Mem.asm \
-			   scripts/Player.asm
+			   scripts/Player.asm \
+			   scripts/GameObject.asm \
+			   scripts/Sprite.asm \
+			   scripts/Renderer.asm
 
 OBJECTS := $(ASM_SOURCES:.asm=.o)
 
