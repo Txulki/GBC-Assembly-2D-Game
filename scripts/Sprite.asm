@@ -6,12 +6,42 @@ INCLUDE "hardware.inc"
 DEF SPRITE_OFFSET_X		EQU 0 ;Offset X
 DEF SPRITE_OFFSET_Y 	EQU 1 ;Offset Y 
 DEF SPRITE_TILE_ID 		EQU 2 ;TileID
-DEF SPRITE_ATTR 		EQU 3; Attributes
+DEF SPRITE_ATTR 		EQU 3 ;Attributes
+DEF SPRITE_SIZE			EQU 4 ;Size of the sprite struct 
 
-SECTION "GameObject_Sprites", ROM0
+DEF MAX_GAMEOBJECTS 	EQU 16 ;Max of gameobjects
+
+DEF CLOAK_RABBIT 		EQU 0 
+
+
+SECTION "Sprites", ROM0
+;Obtain a sprite from it's ID as stored in wSpriteSlots
+;@param a: Sprite ID 
+;@destroys af, de, hl 
+GetDataAddressFromSpriteID::
+	ld hl, SpriteTable
+	add a
+	ld d, 0
+	ld e, a 
+	add hl, de 
+	
+	;Get the address from the pointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a 
+	
+
+SECTION "SpriteTable", ROM0
+
+SpriteTable:
+	dw CloakRabbit
+
+SECTION "SpritesData", ROM0
 
 ;Definition of the cloak rabbit's 2 sprites
 CloakRabbit:
 	;	offsetX, offsetY, tileID, attributes
 	db -8, 0, 0, 0
-	db 0, 0, 1, 0
+	db 0, 0, 2, 0
+	
+

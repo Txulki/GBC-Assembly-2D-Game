@@ -55,14 +55,19 @@ EntryPoint:
 	call ClearShadowOAM
 	
 	;Create player
-	call NewGameObject
-	call BookOamSlot ;a = index, hl = mem
-	ld [wPlayerObjectId], a ;Player object id set
-	
-	ld b, 60 
+	call BookGameObjectSlot
+	ld a, 2 
+	ld b, 60
 	ld c, 100
 	ld d, 0
-	call NewShadowObject 
+	call NewGameObject
+	;call BookOamSlot ;a = index, hl = mem
+	;ld [wPlayerObjectId], a ;Player object id set
+	
+	;ld b, 60 
+	;ld c, 100
+	;ld d, 0
+	;call NewShadowObject 
 	
 	call LoadTilemap
 	call SetScroll
@@ -112,4 +117,7 @@ EntryPoint:
 
 LoopForever:
 	halt
+	
+	;Render GameObjects 
+	call RenderGameObjects 
 	jr LoopForever

@@ -7,13 +7,13 @@ DEF GAMEOBJ_X			EQU 0 ;Position X
 DEF GAMEOBJ_Y			EQU 1 ;Position Y
 DEF GAMEOBJ_COUNT 		EQU 2 ;Amount of sprites
 DEF GAMEOBJ_SPRITE_ID	EQU 3 ;Tile IDs
-DEF GAMEOBJ_SIZE		EQU 5 ;Size in bytes of a GameObject 
+DEF GAMEOBJ_SIZE		EQU 4 ;Size in bytes of a GameObject 
 
 DEF MAX_GAMEOBJECTS 	EQU 16 
 
 SECTION "GameObjectVariables", WRAM0
 wGameObjects:: DS GAMEOBJ_SIZE * MAX_GAMEOBJECTS 
-wGameObjectSlots:: DS MAX_GAMEOBJECTS / 8
+wGameObjectSlots:: DS MAX_GAMEOBJECTS
 
 SECTION "GameObjectFunctions", ROM0
 
@@ -21,8 +21,8 @@ SECTION "GameObjectFunctions", ROM0
 ;@destroys: a, b, hl 
 ClearGameObjectSlots::
 	ld a, 0
-	ld b, MAX_GAMEOBJECTS / 8
-	ld hl, wGameObjectSlots
+	ld b, MAX_GAMEOBJECTS
+	ld hl, wGameObjectSlots 
 .clearLoop:
 	ld[hli], a 
 	dec b 
@@ -35,85 +35,44 @@ ClearGameObjectSlots::
 ; @returns a: slot index 
 ; @destroys a, bc, de, hl
 BookGameObjectSlot::
-	ld b, 0 
 	ld c, 0
-	ld hl, wGameObjectSlots
-.findLoop: 
+	ld hl, wGameObjectSlots 
+.findLoop:
+	;Check next bit 
 	ld a, [hli]
-	ld d, a 
-		
-.bitLoop:
-	srl d ;The bit 0 goes into the carry 
-	jr nc, .found 
+	or a
+	jr z, .found 
 	
-	inc b 
-	ld a, b 
-	cp 8 
-	jr nz, .bitLoop 
-	
-	ld b, 0 
+	;Increase count and check for end 
 	inc c 
-	
 	ld a, c 
-	cp MAX_GAMEOBJECTS / 8
+	cp a, 16
 	jr nz, .findLoop 
 	
-	scf 
+	;Finish if could not find
 	ret 
-	
-.found:
-	ld a, c 
-	add a 
-	add a 
-	add a 
-	add b 
-	
-	push af 
-	
-	ld hl, wGameObjectSlots 
-	ld a, c 
-	ld e, a 
-	ld d, 0 
-	add hl, de 
-	
-	ld a, 1
-	inc b 
-	
-.maskLoop:
-	dec b 
-	jr z, .setBit
-	add a
-	jr .maskLoop
-	
-.setBit:
-	or [hl]
+.found
+	;Book the slot 
+	ld a, 1 
+	dec hl  
 	ld [hl], a 
 	
-	pop af
+	ld a, c 
 	ret 
 
+;Obtains the address of the GameObject from the index 
 ;
 ;@returns hl: address 
 GetGameObjectAddress::
-    ld hl, wGameObjects
-    ld e, a
-    ld d, 0
+	ld hl, wGameObjects ;Load start of GameObjectSlots
+	;A * 4 since an object is four bytes
+	add a
+	add a 
+	ld d, 0
+	ld e, a  
+	add hl, de ;[GameObjectSlots + 4*a] = Start address of object
+	ret
 
-    push hl
-    ld h, d
-    ld l, e
-    add hl, hl
-    add hl, hl
-
-    add hl, de
-
-    ; Add base address
-    pop de
-    add hl, de
-    ret
-	
-	;Multiply by 5 (Size of game object)
-	ld e, a 
 	
 ;Creates a new object
 ;@params hl: address 
@@ -133,3 +92,4 @@ NewGameObject::
 	ld a, d 
 	ld [hli], a
 	ret
+	
