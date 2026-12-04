@@ -1,5 +1,5 @@
 SUMMARY:
-	ROM0: 1739 bytes used / 14645 free
+	ROM0: 1736 bytes used / 14648 free
 	WRAM0: 288 bytes used / 3808 free
 	HRAM: 8 bytes used / 119 free
 
@@ -81,30 +81,30 @@ ROM0 bank #0:
 	         $05d2 = CollisionCheck.vertical
 	         $05d7 = CollisionCheck.checkVertical
 	         $05e1 = EndVBlankHandler
-	SECTION: $05eb-$063e ($0054 bytes) ["Renderer"]
+	SECTION: $05eb-$063b ($0051 bytes) ["Renderer"]
 	         $05eb = RenderGameObjects
-	         $05f9 = RenderGameObjects.renderLoop
-	         $0605 = RenderGameObjects.endSingleRender
-	         $060c = Render
-	         $0620 = Render.spriteLoop
-	SECTION: $063f-$068a ($004c bytes) ["ObjectFunctions"]
-	         $063f = ClearOam
-	         $0646 = ClearOam.clearLoop
-	         $064b = ClearObjectUsageArray
-	         $0652 = ClearObjectUsageArray.objectUsageLoop
-	         $0657 = NewShadowObject
-	         $066b = BookOamSlot
-	         $0670 = BookOamSlot.findLoop
-	         $067b = BookOamSlot.found
-	         $0681 = GetObjectMemoryAddressFromId
-	SECTION: $068b-$06ce ($0044 bytes) ["MapLoading"]
-	         $068b = LoadTilemap
-	         $069f = LoadTilemap.tilemapLoop
-	         $06a1 = LoadTilemap.rowLoop
-	         $06b1 = SetScroll
-	         $06b8 = Map_GetTileAddrFromPos
-	EMPTY: $06cf-$3fff ($3931 bytes)
-	TOTAL EMPTY: $3935 bytes
+	         $05f6 = RenderGameObjects.renderLoop
+	         $0602 = RenderGameObjects.endSingleRender
+	         $0609 = Render
+	         $061d = Render.spriteLoop
+	SECTION: $063c-$0687 ($004c bytes) ["ObjectFunctions"]
+	         $063c = ClearOam
+	         $0643 = ClearOam.clearLoop
+	         $0648 = ClearObjectUsageArray
+	         $064f = ClearObjectUsageArray.objectUsageLoop
+	         $0654 = NewShadowObject
+	         $0668 = BookOamSlot
+	         $066d = BookOamSlot.findLoop
+	         $0678 = BookOamSlot.found
+	         $067e = GetObjectMemoryAddressFromId
+	SECTION: $0688-$06cb ($0044 bytes) ["MapLoading"]
+	         $0688 = LoadTilemap
+	         $069c = LoadTilemap.tilemapLoop
+	         $069e = LoadTilemap.rowLoop
+	         $06ae = SetScroll
+	         $06b5 = Map_GetTileAddrFromPos
+	EMPTY: $06cc-$3fff ($3934 bytes)
+	TOTAL EMPTY: $3938 bytes
 
 WRAM0 bank #0:
 	SECTION: $c000-$c09f ($00a0 bytes) ["Shadow OAM"]

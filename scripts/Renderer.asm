@@ -9,7 +9,6 @@ SECTION "Renderer", ROM0
 RenderGameObjects::
 	;First we will clear the Shadow OAM
 	call ClearShadowOAM
-	call ClearOam
 	call ClearObjectUsageArray
 
 	ld b, 0 
