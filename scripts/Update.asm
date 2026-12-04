@@ -13,7 +13,6 @@ VBlankInterrupt::
 	
 SECTIOn "VBlank Handler", ROM0
 VBlankHandler:
-	
 	;Update the FrameCounter
 	ld a, [wFrameCounter]
 	inc a 
@@ -58,146 +57,42 @@ Down:
 	dec c 
 
 CollisionCheck:
-
 .horizontal:
 	;Check if horizontal speed is not 0
 	ld a, b 
-	cp 1
-	jr c, .vertical
-	jr z, .movingRight
-	
-.movingLeft:
-	ld d, 8
-	jr .checkHorizontal
-
-.movingRight:
-	ld d, 1
+	cp 0
+	jr z, .vertical
 
 .checkHorizontal:
+	
+	ld a, [wPlayerObjectId]
 
 	push bc 
-	
-	;get into hl the start of the player's object id in the shadowOam
-	ld a, [wPlayerObjectId]
 	push de 
-	call GetObjectMemoryAddressFromId
+	call GameObject_MoveXWithCollisionFromID
 	pop de 
-
-	;En a cargamos la posición actual 
-	ld a, [hli]
-	sub 16
-	ld c, a 
-	
-	push hl
-	ld a, [hl]
-	sub d 
-	add a, b ;Here we add the horizontal speed
-	ld b, a 
-	
-	;Obtain the tile we would move to with the horizontal speed
-	call GetTileAddrFromPos 
-	ld a, [hl]
-	cp 0 
-	pop hl 
 	pop bc
-	jr nz, .vertical ;If the tile is not 0 for now it is a collision
-	;Move
-	
-	ld a, [hl]
-	add a, b 
-	
-	cp 7 
-	jr z, .vertical
-	cp 161
-	jr z, .vertical 
-	ld [hl], a
-	
-	
+
 
 .vertical:
 	;Check if vertical speed is not 0
 	ld a , c
-	cp 1 
-	jr c, EndVBlankHandler
-	jr z, .movingDown
-	
-.movingUp:
-	ld d, 16
-	jr .checkVertical
-.movingDown:
-	ld d, 11
+	cp 0
+	jr z, EndVBlankHandler
 	
 .checkVertical:
-	;CHECK PRIMERA ESQUINA ABAJO INFERIOR
-	push bc 
-	
-	ld a, [wPlayerObjectId]
-	push de 
-	call GetObjectMemoryAddressFromId
-	pop de 
-	
-	push hl 
-	ld a, [hli]
-	sub d
-	add a, c 
-	ld c, a 
-	
-	ld a, [hl]
-	sub 8
-	ld b, a
-	
-	push de 
-	call GetTileAddrFromPos 
-	pop de 
 
-	ld a, [hl]
-	cp 0
-	pop hl 
+	ld a, [wPlayerObjectId]
+	push bc
+	push de 
+	call GameObject_MoveYWithCollisionFromID
+	pop de 
 	pop bc
-	jr nz, EndVBlankHandler 
 	
-	ld a, [hl]
-	add a, c 
-	
-	cp 15
-	jr z, EndVBlankHandler 
-	cp 158
-	jr z, EndVBlankHandler
-	
-	;CHECK SEGUNDA ESQUINA ABAJO IZQUIERDA
-	push bc 
-	
-	push hl
-	ld a, [hli]
-	sub d
-	add a, c 
-	ld c, a 
-	
-	ld a, [hl]
-	sub 1
-	ld b, a
-	dec hl 
- 
-	call GetTileAddrFromPos 
-	ld a, [hl]
-	cp 0
-	pop hl
-	pop bc
-	jr nz, EndVBlankHandler 
-	
-	ld a, [hl]
-	add a, c 
-	
-	cp 15
-	jr z, EndVBlankHandler 
-	cp 158
-	jr z, EndVBlankHandler
-	ld [hl], a
-		
 EndVBlankHandler:
 	ld a, HIGH(wShadowOAM)
 	call hOAMDMA
-
+	
 	pop hl
 	pop de
 	pop bc
@@ -242,33 +137,6 @@ GetKeys:
 .knownret
 	ret
 	
-;Obtains the tile index of the tile on the desired position.
-; @param b: X point in pixels
-; @param c: Y point in pixels
-; @returns hl: Tilemap memory address
-GetTileAddrFromPos::
-	;Get Y tile: Divide / 8 and Multiply * 32
-	ld a, c 
-	and %11111000
-	ld l, a 
-	ld h, 0
-	add hl, hl 
-	add hl, hl
-	
-	;Get X tile: Divide / 8
-	ld a, b
-	rrca ;/2
-	rrca ;/2
-	rrca ;/2
-	and %00011111 
-
-	ld e, a
-	ld d, 0
-	add hl, de 
-	
-	ld de, TILEMAP0
-	add hl, de
-	ret
 	
 SECTION "Counter", WRAM0
 wFrameCounter:: db

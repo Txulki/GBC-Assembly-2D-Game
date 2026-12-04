@@ -46,7 +46,7 @@ BookGameObjectSlot::
 	;Increase count and check for end 
 	inc c 
 	ld a, c 
-	cp a, 16
+	cp 16
 	jr nz, .findLoop 
 	
 	;Finish if could not find
@@ -61,7 +61,8 @@ BookGameObjectSlot::
 	ret 
 
 ;Obtains the address of the GameObject from the index 
-;
+;@param a: index 
+;@destroys a, de, hl 
 ;@returns hl: address 
 GetGameObjectAddress::
 	ld hl, wGameObjects ;Load start of GameObjectSlots
@@ -93,3 +94,117 @@ NewGameObject::
 	ld [hli], a
 	ret
 	
+;GameObject_MoveXFromAddress
+;@params hl: object address 
+;@params b: Movement amount 
+;params 
+GameObject_MoveXFromAddress::
+	ld a, [hl]
+	add b 
+	ld [hl], a 
+	ret 
+
+;GameObject_MoveXFromID
+;Moves horizontally (left or right) the gameobject by the amount specified.
+;It calls GetGameObjectAddress and GameObject_MoveHorizontallyFromAddress
+;@param a: index 
+;@param b: movement amount 
+GameObject_MoveXFromID::
+	call GetGameObjectAddress
+	call GameObject_MoveXFromAddress 
+	ret 
+
+;Moves horizontally by taking into account the map tiles 
+;@param hl: GameObject Address 
+;@param b: Horizontal movement (- for left movement, + for right movement)
+;@destroys af, bc, de, hl, 
+GameObject_MoveXWithCollisionFromAddress::
+	push hl ;Prevent address destruction in Map_GetTileAddrFromPos
+	;bc are the parameters X and Y to obtain the tile address 
+	;Load the X position we would move to
+	ld a, [hli]
+	add b 
+	ld b, a 
+
+	cp 7
+	jr z, .doNotMove 
+	cp 161
+	jr z, .doNotMove
+
+	;Load the same Y position we are in 
+	ld c, [hl]
+
+	call Map_GetTileAddrFromPos
+	;Check the result 
+	ld a, [hl]
+	cp 0 
+	jr nz, .doNotMove 
+
+.move:
+	;Move 
+	pop hl ;Recover the GameObject address
+	ld [hl], b 
+	ret 
+
+.doNotMove:
+	pop hl
+	ret 
+
+
+;Moves horizontally by taking into account the map tiles
+;First obtains the GameObject address from the ID (Slower than MoveYWithCollisionFromAddress)
+;@param a: GameObject ID 
+;@param b: Horizontal movement (- for left movement, + for right movement)
+GameObject_MoveXWithCollisionFromID::
+	call GetGameObjectAddress 
+	call GameObject_MoveXWithCollisionFromAddress 
+	ret 
+	
+;Moves vertically by taking into account the map tiles 
+;@param hl: GameObject Address 
+;@param b: Vertical movement (- for up movement, + for down movement)
+GameObject_MoveYWithCollisionFromAddress::
+	;Prevent address destruction in Map_GetTileAddrFromPos
+	;bc are the parameters X and Y to obtain the tile address 
+	
+	;Load the X position we are in 
+	ld a, b 
+	ld b, [hl] 
+	inc hl 
+	push hl 
+	
+	;Load the Y position we are moving to
+	ld a, c
+	ld a, [hl]
+	add c 
+	ld c, a 
+	
+	cp 15
+	jr z, .doNotMove 
+	cp 158
+	jr z, .doNotMove
+
+	call Map_GetTileAddrFromPos
+	;Check the result 
+	ld a, [hl]
+	cp 0 
+	jr nz, .doNotMove 
+
+.move:
+	;Move 
+	pop hl ;Recover the GameObject address
+	ld [hl], c
+	ret 
+
+.doNotMove:
+	pop hl
+	ret 
+	
+;Moves vertically by taking into account the map tiles
+;First obtains the GameObject address from the ID (Slower than MoveYWithCollisionFromAddress)
+;@param a: GameObject ID 
+;@param b: Vertical movement (- for up movement, + for down movement)
+GameObject_MoveYWithCollisionFromID::
+	call GetGameObjectAddress 
+	call GameObject_MoveYWithCollisionFromAddress 
+	ret 

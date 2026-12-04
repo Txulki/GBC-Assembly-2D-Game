@@ -17,7 +17,8 @@ DEF CLOAK_RABBIT 		EQU 0
 SECTION "Sprites", ROM0
 ;Obtain a sprite from it's ID as stored in wSpriteSlots
 ;@param a: Sprite ID 
-;@destroys af, de, hl 
+;@destroys af, de, hl
+;@returns hl: DataAddress 
 GetDataAddressFromSpriteID::
 	ld hl, SpriteTable
 	add a
@@ -29,6 +30,7 @@ GetDataAddressFromSpriteID::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a 
+	ret
 	
 
 SECTION "SpriteTable", ROM0
@@ -42,6 +44,6 @@ SECTION "SpritesData", ROM0
 CloakRabbit:
 	;	offsetX, offsetY, tileID, attributes
 	db -8, 0, 0, 0
-	db 0, 0, 2, 0
+	db 0, 0, 4, 0
 	
 

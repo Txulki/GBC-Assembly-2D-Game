@@ -39,6 +39,35 @@ SetScroll::
     ldh [rSCY], a       ;  corner of the background in the top-left corner of the screen
 	ret
 	
+;Obtains the tile index of the tile on the desired position.
+; @param b: X point in pixels
+; @param c: Y point in pixels
+; @returns hl: Tilemap memory address
+; @destroys a, hl, de 
+Map_GetTileAddrFromPos::
+	;Get Y tile: /8 and multiply * 32
+	ld a, c 
+	and %11111000
+	ld l, a 
+	ld h, 0
+	add hl, hl 
+	add hl, hl
+	
+	;Get X tile: /8
+	ld a, b
+	rrca ;/2
+	rrca ;/2
+	rrca ;/2
+	and %00011111 
+
+	ld e, a
+	ld d, 0
+	add hl, de 
+	
+	ld de, TILEMAP0
+	add hl, de
+	ret
+	
 SECTION "ColorPalettes", ROM0
 SetupBgPalettes::
     ;Select background palette 0

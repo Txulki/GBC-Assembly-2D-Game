@@ -9,6 +9,8 @@ SECTION "Renderer", ROM0
 RenderGameObjects::
 	;First we will clear the Shadow OAM
 	call ClearShadowOAM
+	call ClearOam
+	call ClearObjectUsageArray
 
 	ld b, 0 
 	ld hl, wGameObjectSlots 
@@ -33,7 +35,7 @@ RenderGameObjects::
 	inc b 
 	ld a, b
 	cp MAX_GAMEOBJECTS
-	jr nz, RenderGameObjects 
+	jr nz, .renderLoop
 	
 	ret 
 		
@@ -41,7 +43,9 @@ RenderGameObjects::
 ;Renders the GameObject passed as parameters
 ;@param b: index of gameobject	
 Render::
+	ld a, b
 	call GetGameObjectAddress ;@returns hl: address
+	;GameObject struct is in order X, Y, Amount of sprites, SpriteID
 	ld a, [hli] ;X
 	ld b, a 
 	ld a, [hli] ;Y
@@ -51,37 +55,49 @@ Render::
 	ld a, [hli] ;Sprites ID
 	ld e, a 
 	
-	.spriteLoop: ;Render each sprite
+	push af 
+	push de 
+	ld a, e
+	call GetDataAddressFromSpriteID
+	pop de 
+	pop af 
+
+.spriteLoop: ;Render each sprite
 	
-		;hl -> Pointer to sprite data 
-		push af 
-		push de 
-		ld a, e 
-		call GetDataAddressFromSpriteID
-		pop de 
-		pop af 
-		
-		ld a, b 
-		
-		
-		push de 
-		call BookOamSlot
-		;b, c and d are parameters 
-		ld d, 0 
-		call NewShadowObject 
-		pop de
-		
-		dec d 
-		jr nz, .spriteLoop 
-		
-		
-		
-	;call BookOamSlot ;a = index, hl = mem
-	;ld [wPlayerObjectId], a ;Player object id set
+	;hl -> Pointer to sprite data 
+	push de 
+	push bc 
 	
-	;ld b, 60 
-	;ld c, 100
-	;ld d, 0
-	;call NewShadowObject 
+	push af 
+
+	ld a, [hli] ;Apply offset X
+	add b
+	ld b, a
 	
+	ld a, [hli] ;Apply offset Y
+	add c 
+	ld c, a 
+	
+	ld a, [hli] ;Tile ID
+	ld d, a 
+	
+	ld a, [hli] ;Attributes
+	
+	pop af 
+	push hl 
+	
+	push de 
+	push bc 
+	call BookOamSlot
+	pop bc
+	pop de 
+	;b, c and d are parameters 
+	call NewShadowObject 
+	
+	pop hl
+	pop bc 
+	pop de
+		
+	dec d 
+	jr nz, .spriteLoop 	
 	ret 

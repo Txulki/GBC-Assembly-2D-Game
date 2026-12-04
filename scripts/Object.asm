@@ -34,18 +34,15 @@ ClearObjectUsageArray::
 ; @param b: x position 
 ; @param c: y position 
 ; @param d: tileID 
-; @destroys a, hl 
+; @destroys a, de, hl 
 ; @preserves bc, de 
 ; @returns 
 NewShadowObject::
+	push de 
 	push bc 
-	add a 
-	add a 
-	ld b, 0
-	ld c, a 
-	ld hl, wShadowOAM
-	add hl, bc 
+	call GetObjectMemoryAddressFromId 
 	pop bc 
+	pop de 
 	
 	ld a, c ;Y position from top + offset
 	add a, 16 
@@ -66,7 +63,7 @@ BookOamSlot::
 	ld c, 0
 	ld hl, wObjectUsage
 .findLoop:
-	;Check next bit 
+	;Check next byte
 	ld a, [hli]
 	or a
 	jr z, .found 
@@ -74,7 +71,7 @@ BookOamSlot::
 	;Increase count and check for end 
 	inc c 
 	ld a, c 
-	cp a, 40
+	cp 40
 	jr nz, .findLoop 
 	
 	;Finish if could not find

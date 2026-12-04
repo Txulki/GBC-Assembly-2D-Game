@@ -56,11 +56,14 @@ EntryPoint:
 	
 	;Create player
 	call BookGameObjectSlot
+	ld [wPlayerObjectId], a
+	call GetGameObjectAddress
 	ld a, 2 
 	ld b, 60
 	ld c, 100
 	ld d, 0
 	call NewGameObject
+
 	;call BookOamSlot ;a = index, hl = mem
 	;ld [wPlayerObjectId], a ;Player object id set
 	

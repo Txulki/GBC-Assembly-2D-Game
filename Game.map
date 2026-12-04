@@ -1,105 +1,110 @@
 SUMMARY:
-	ROM0: 1740 bytes used / 14644 free
+	ROM0: 1739 bytes used / 14645 free
 	WRAM0: 288 bytes used / 3808 free
 	HRAM: 8 bytes used / 119 free
 
 ROM0 bank #0:
-	SECTION: $0000-$003c ($003d bytes) ["Renderer"]
-	         $0000 = RenderGameObjects
-	         $0008 = RenderGameObjects.renderLoop
-	         $0014 = RenderGameObjects.endSingleRender
-	         $001b = Render
-	         $0026 = Render.spriteLoop
-	SECTION: $003d-$003e ($0002 bytes) ["SpriteTable"]
-	         $003d = SpriteTable
-	EMPTY: $003f-$003f ($0001 byte)
+	SECTION: $0000-$002d ($002e bytes) ["InputController"]
+	         $0000 = GetKeys
+	         $0020 = GetKeys.onenibble
+	         $002d = GetKeys.knownret
+	SECTION: $002e-$0039 ($000c bytes) ["Sprites"]
+	         $002e = GetDataAddressFromSpriteID
+	SECTION: $003a-$003b ($0002 bytes) ["SpriteTable"]
+	         $003a = SpriteTable
+	EMPTY: $003c-$003f ($0004 bytes)
 	SECTION: $0040-$0046 ($0007 bytes) ["VBlank Interruption"]
 	         $0040 = VBlankInterrupt
-	SECTION: $0047-$00c6 ($0080 bytes) ["PlayerGraphics"]
-	         $0047 = PlayerAssets
-	         $00c7 = PlayerAssetsEnd
-	SECTION: $00c7-$00fc ($0036 bytes) ["GameObjectFunctions"]
-	         $00c7 = ClearGameObjectSlots
-	         $00ce = ClearGameObjectSlots.clearLoop
-	         $00d3 = BookGameObjectSlot
-	         $00d8 = BookGameObjectSlot.findLoop
-	         $00e3 = BookGameObjectSlot.found
-	         $00e9 = GetGameObjectAddress
-	         $00f3 = NewGameObject
-	EMPTY: $00fd-$00ff ($0003 bytes)
-	SECTION: $0100-$01da ($00db bytes) ["Header"]
+	SECTION: $0047-$00cc ($0086 bytes) ["GameObjectFunctions"]
+	         $0047 = ClearGameObjectSlots
+	         $004e = ClearGameObjectSlots.clearLoop
+	         $0053 = BookGameObjectSlot
+	         $0058 = BookGameObjectSlot.findLoop
+	         $0063 = BookGameObjectSlot.found
+	         $0069 = GetGameObjectAddress
+	         $0073 = NewGameObject
+	         $007d = GameObject_MoveXFromAddress
+	         $0081 = GameObject_MoveXFromID
+	         $0088 = GameObject_MoveXWithCollisionFromAddress
+	         $009d = GameObject_MoveXWithCollisionFromAddress.move
+	         $00a0 = GameObject_MoveXWithCollisionFromAddress.doNotMove
+	         $00a2 = GameObject_MoveXWithCollisionFromID
+	         $00a9 = GameObject_MoveYWithCollisionFromAddress
+	         $00c1 = GameObject_MoveYWithCollisionFromAddress.move
+	         $00c4 = GameObject_MoveYWithCollisionFromAddress.doNotMove
+	         $00c6 = GameObject_MoveYWithCollisionFromID
+	SECTION: $00cd-$00ed ($0021 bytes) ["OAM DMA routine"]
+	         $00cd = ClearShadowOAM
+	         $00d3 = ClearShadowOAM.loop
+	         $00d8 = CopyDMARoutine
+	         $00df = CopyDMARoutine.copy
+	         $00e6 = DMARoutine
+	         $00ea = DMARoutine.wait
+	         $00ee = DMARoutineEnd
+	SECTION: $00ee-$00f7 ($000a bytes) ["MemoryManagement"]
+	         $00ee = MemCopy
+	SECTION: $00f8-$00ff ($0008 bytes) ["SpritesData"]
+	         $00f8 = CloakRabbit
+	SECTION: $0100-$01e0 ($00e1 bytes) ["Header"]
 	         $0150 = EntryPoint
 	         $016c = EntryPoint.waitVBlank
-	         $01a1 = EntryPoint.tilemapLoop
-	         $01a3 = EntryPoint.rowLoop
-	         $01d5 = LoopForever
-	SECTION: $01db-$04a2 ($02c8 bytes) ["MapGraphics"]
-	         $01db = TileData
-	         $033b = TileData.end
-	         $033b = TilemapData
-	         $04a3 = TilemapDataEnd
-	SECTION: $04a3-$056d ($00cb bytes) ["VBlank Handler"]
-	         $04a3 = VBlankHandler
-	         $04bb = CheckLeft
-	         $04c2 = Left
-	         $04c3 = CheckRight
-	         $04ca = Right
-	         $04cb = CheckUp
-	         $04d2 = Up
-	         $04d3 = CheckDown
-	         $04da = Down
-	         $04db = CollisionCheck
-	         $04db = CollisionCheck.horizontal
-	         $04e2 = CollisionCheck.movingLeft
-	         $04e6 = CollisionCheck.movingRight
-	         $04e8 = CollisionCheck.checkHorizontal
-	         $050f = CollisionCheck.vertical
-	         $0516 = CollisionCheck.movingUp
-	         $051a = CollisionCheck.movingDown
-	         $051c = CollisionCheck.checkVertical
-	         $0564 = EndVBlankHandler
-	SECTION: $056e-$05cf ($0062 bytes) ["ColorPalettes"]
-	         $056e = SetupBgPalettes
-	         $0593 = SetupObjPalettes
-	         $05b8 = ClearBGAttributes
-	         $05c3 = ClearBGAttributes.loop
-	         $05cc = ClearBGAttributes.done
-	SECTION: $05d0-$061f ($0050 bytes) ["ObjectFunctions"]
-	         $05d0 = ClearOam
-	         $05d7 = ClearOam.clearLoop
-	         $05dc = ClearObjectUsageArray
-	         $05e3 = ClearObjectUsageArray.objectUsageLoop
-	         $05e8 = NewShadowObject
-	         $0600 = BookOamSlot
-	         $0605 = BookOamSlot.findLoop
-	         $0610 = BookOamSlot.found
-	         $0616 = GetObjectMemoryAddressFromId
-	SECTION: $0620-$0664 ($0045 bytes) ["InputController"]
-	         $0620 = GetKeys
-	         $0640 = GetKeys.onenibble
-	         $064d = GetKeys.knownret
-	         $064e = GetTileAddrFromPos
-	SECTION: $0665-$0691 ($002d bytes) ["MapLoading"]
-	         $0665 = LoadTilemap
-	         $0679 = LoadTilemap.tilemapLoop
-	         $067b = LoadTilemap.rowLoop
-	         $068b = SetScroll
-	SECTION: $0692-$06b2 ($0021 bytes) ["OAM DMA routine"]
-	         $0692 = ClearShadowOAM
-	         $0698 = ClearShadowOAM.loop
-	         $069d = CopyDMARoutine
-	         $06a4 = CopyDMARoutine.copy
-	         $06ab = DMARoutine
-	         $06af = DMARoutine.wait
-	         $06b3 = DMARoutineEnd
-	SECTION: $06b3-$06bd ($000b bytes) ["Sprites"]
-	         $06b3 = GetDataAddressFromSpriteID
-	SECTION: $06be-$06c7 ($000a bytes) ["MemoryManagement"]
-	         $06be = MemCopy
-	SECTION: $06c8-$06cf ($0008 bytes) ["SpritesData"]
-	         $06c8 = CloakRabbit
-	EMPTY: $06d0-$3fff ($3930 bytes)
-	TOTAL EMPTY: $3934 bytes
+	         $01a7 = EntryPoint.tilemapLoop
+	         $01a9 = EntryPoint.rowLoop
+	         $01db = LoopForever
+	SECTION: $01e1-$04a8 ($02c8 bytes) ["MapGraphics"]
+	         $01e1 = TileData
+	         $0341 = TileData.end
+	         $0341 = TilemapData
+	         $04a9 = TilemapDataEnd
+	SECTION: $04a9-$0528 ($0080 bytes) ["PlayerGraphics"]
+	         $04a9 = PlayerAssets
+	         $0529 = PlayerAssetsEnd
+	SECTION: $0529-$058a ($0062 bytes) ["ColorPalettes"]
+	         $0529 = SetupBgPalettes
+	         $054e = SetupObjPalettes
+	         $0573 = ClearBGAttributes
+	         $057e = ClearBGAttributes.loop
+	         $0587 = ClearBGAttributes.done
+	SECTION: $058b-$05ea ($0060 bytes) ["VBlank Handler"]
+	         $058b = VBlankHandler
+	         $05a3 = CheckLeft
+	         $05aa = Left
+	         $05ab = CheckRight
+	         $05b2 = Right
+	         $05b3 = CheckUp
+	         $05ba = Up
+	         $05bb = CheckDown
+	         $05c2 = Down
+	         $05c3 = CollisionCheck
+	         $05c3 = CollisionCheck.horizontal
+	         $05c8 = CollisionCheck.checkHorizontal
+	         $05d2 = CollisionCheck.vertical
+	         $05d7 = CollisionCheck.checkVertical
+	         $05e1 = EndVBlankHandler
+	SECTION: $05eb-$063e ($0054 bytes) ["Renderer"]
+	         $05eb = RenderGameObjects
+	         $05f9 = RenderGameObjects.renderLoop
+	         $0605 = RenderGameObjects.endSingleRender
+	         $060c = Render
+	         $0620 = Render.spriteLoop
+	SECTION: $063f-$068a ($004c bytes) ["ObjectFunctions"]
+	         $063f = ClearOam
+	         $0646 = ClearOam.clearLoop
+	         $064b = ClearObjectUsageArray
+	         $0652 = ClearObjectUsageArray.objectUsageLoop
+	         $0657 = NewShadowObject
+	         $066b = BookOamSlot
+	         $0670 = BookOamSlot.findLoop
+	         $067b = BookOamSlot.found
+	         $0681 = GetObjectMemoryAddressFromId
+	SECTION: $068b-$06ce ($0044 bytes) ["MapLoading"]
+	         $068b = LoadTilemap
+	         $069f = LoadTilemap.tilemapLoop
+	         $06a1 = LoadTilemap.rowLoop
+	         $06b1 = SetScroll
+	         $06b8 = Map_GetTileAddrFromPos
+	EMPTY: $06cf-$3fff ($3931 bytes)
+	TOTAL EMPTY: $3935 bytes
 
 WRAM0 bank #0:
 	SECTION: $c000-$c09f ($00a0 bytes) ["Shadow OAM"]
