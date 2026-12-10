@@ -7,7 +7,11 @@ DEF GAMEOBJ_X			EQU 0 ;Position X
 DEF GAMEOBJ_Y			EQU 1 ;Position Y
 DEF GAMEOBJ_COUNT 		EQU 2 ;Amount of sprites
 DEF GAMEOBJ_SPRITE_ID	EQU 3 ;Tile IDs
-DEF GAMEOBJ_SIZE		EQU 4 ;Size in bytes of a GameObject 
+DEF GAMEOBJ_WIDTH		EQU 4 ;Gameobject width for collisions
+DEF GAMEOBJ_HEIGHT		EQU 5 ;Gameobject height for collisions
+DEF GAMEOBJ_OFFSET_X	EQU 6 ;Gameobject offset for collisions X 
+DEF GAMEOBJ_OFFSET_Y 	EQU 7 ;Gameobject offset for collisions Y
+DEF GAMEOBJ_SIZE		EQU 8 ;Size in bytes of a GameObject 
 
 DEF MAX_GAMEOBJECTS 	EQU 16 
 
@@ -66,12 +70,12 @@ BookGameObjectSlot::
 ;@returns hl: address 
 GetGameObjectAddress::
 	ld hl, wGameObjects ;Load start of GameObjectSlots
-	;A * 4 since an object is four bytes
-	add a
+	add a      
+	add a     
 	add a 
 	ld d, 0
 	ld e, a  
-	add hl, de ;[GameObjectSlots + 4*a] = Start address of object
+	add hl, de 
 	ret
 
 	
@@ -92,7 +96,42 @@ NewGameObject::
 	ld [hli], a
 	ld a, d 
 	ld [hli], a
+	
+	ld a, 8 
+	ld [hli], a 
+	ld a, 8
+	ld [hli], a 
+	ld a, 0
+	ld [hli], a 
+	ld a, 0 
+	ld [hli], a 
 	ret
+	
+;Set a new object
+;@params hl: address 
+;@params b: width X
+;@params c: width Y
+;@params d: offset X 
+;@params e: offset Y
+SetGameObjectCollision::
+	inc hl 
+	inc hl
+	inc hl 
+	inc hl 
+
+	ld a, b 
+	ld [hli], a
+	ld a, c 
+	ld [hli], a
+	ld a, d 
+	ld [hli], a 
+	ld a, e 
+	ld [hli], a
+	ret
+	
+;Sets the GameObject collision to the height and width specified
+;@params b: width in pixels
+;@params c: height in pixels 
 	
 ;GameObject_MoveXFromAddress
 ;@params hl: object address 
@@ -113,7 +152,7 @@ GameObject_MoveXFromID::
 	call GetGameObjectAddress
 	call GameObject_MoveXFromAddress 
 	ret 
-
+	
 ;Moves horizontally by taking into account the map tiles 
 ;@param hl: GameObject Address 
 ;@param b: Horizontal movement (- for left movement, + for right movement)
@@ -121,21 +160,60 @@ GameObject_MoveXFromID::
 GameObject_MoveXWithCollisionFromAddress::
 	push hl ;Prevent address destruction in Map_GetTileAddrFromPos
 	;bc are the parameters X and Y to obtain the tile address 
+	
+	ld e, b ;We save the horizontal movement in e 
+	
 	;Load the X position we would move to
 	ld a, [hli]
 	add b 
 	ld b, a 
+	
+	;Load the Y position we are moving to
+	ld a, [hli]
+	ld c, a 
+	
+	inc hl
+	inc hl 
+	
+	ld a, e
+	bit 7, a
+	jr nz, .SkipWidth
+	
+	;Width
+	ld a, [hli]
+	dec a 
+	add a, b
+	ld b, a
 
-	cp 7
+	.SkipWidth
+	
+	;Second check (Adds height for the other corner)
+	;Height 
+	ld a, [hli] 
+	dec a 
+	add a, c 
+	ld d, a 
+
+	ld a, b 
+	cp 0
 	jr z, .doNotMove 
 	cp 161
 	jr z, .doNotMove
 
-	;Load the same Y position we are in 
-	ld c, [hl]
-
+	push de 
 	call Map_GetTileAddrFromPos
+	pop de 
+	
 	;Check the result 
+	ld a, [hl]
+	cp 0 
+	jr nz, .doNotMove 
+	
+	ld c, d 
+	push de 
+	call Map_GetTileAddrFromPos
+	pop de 
+	
 	ld a, [hl]
 	cp 0 
 	jr nz, .doNotMove 
@@ -143,7 +221,9 @@ GameObject_MoveXWithCollisionFromAddress::
 .move:
 	;Move 
 	pop hl ;Recover the GameObject address
-	ld [hl], b 
+	ld a, [hl]
+	add e 
+	ld [hl], a 
 	ret 
 
 .doNotMove:
@@ -166,34 +246,76 @@ GameObject_MoveXWithCollisionFromID::
 GameObject_MoveYWithCollisionFromAddress::
 	;Prevent address destruction in Map_GetTileAddrFromPos
 	;bc are the parameters X and Y to obtain the tile address 
+	ld e, b 
 	
 	;Load the X position we are in 
-	ld a, b 
-	ld b, [hl] 
-	inc hl 
+	ld a, [hli] 
+	ld b, a 
 	push hl 
 	
 	;Load the Y position we are moving to
-	ld a, c
-	ld a, [hl]
-	add c 
+	ld a, [hli]
+	add e
 	ld c, a 
 	
-	cp 15
+	;hl + 1. Go from COUNT to WIDTH
+	;Load width afterwards and height. Add them to b and c 
+	inc hl 
+	inc hl 
+
+	ld a, e
+	bit 7, a
+	jr nz, .SkipHeight
+	
+	;Height 
+	ld a, [hli] 
+	dec a 
+	add a, c 
+	ld c, a 
+	
+.SkipHeight:
+		
+	;Second check (Adds width for the other corner)
+	;Width
+	ld a, [hli]
+	dec a 
+	add a, b
+	ld d, a
+	
+	
+	ld a, c 
+	cp 0
 	jr z, .doNotMove 
 	cp 158
 	jr z, .doNotMove
-
+	
+	push de 
 	call Map_GetTileAddrFromPos
+	pop de 
+	
 	;Check the result 
 	ld a, [hl]
 	cp 0 
 	jr nz, .doNotMove 
 
+	ld b, d 
+	push de 
+	call Map_GetTileAddrFromPos
+	pop de 
+	
+	ld a, [hl]
+	cp 0 
+	jr nz, .doNotMove 
+	
+
+
+
 .move:
 	;Move 
 	pop hl ;Recover the GameObject address
-	ld [hl], c
+	ld a, [hl]
+	add e 
+	ld [hl], a 
 	ret 
 
 .doNotMove:

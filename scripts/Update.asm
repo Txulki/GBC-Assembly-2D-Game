@@ -44,17 +44,17 @@ Right:
 	
 CheckUp:
 	ld a, [wCurKeys]
-	and a, PAD_DOWN
+	and a, PAD_UP
 	jr z, CheckDown
 Up:
-	inc c 
+	dec c 
 
 CheckDown: 
 	ld a, [wCurKeys]
-	and a, PAD_UP
+	and a, PAD_DOWN
 	jr z, CollisionCheck
 Down:
-	dec c 
+	inc c
 
 CollisionCheck:
 .horizontal:
@@ -85,6 +85,7 @@ CollisionCheck:
 	ld a, [wPlayerObjectId]
 	push bc
 	push de 
+	ld b, c 
 	call GameObject_MoveYWithCollisionFromID
 	pop de 
 	pop bc

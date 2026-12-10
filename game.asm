@@ -62,7 +62,17 @@ EntryPoint:
 	ld b, 60
 	ld c, 100
 	ld d, 0
+
+
 	call NewGameObject
+	
+	ld a, [wPlayerObjectId]
+	call GetGameObjectAddress
+	ld b, 16
+	ld c, 16 
+	ld d, 0
+	ld e, 0
+	call SetGameObjectCollision
 
 	;call BookOamSlot ;a = index, hl = mem
 	;ld [wPlayerObjectId], a ;Player object id set
