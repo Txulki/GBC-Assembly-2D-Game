@@ -37,6 +37,7 @@ SECTION "SpriteTable", ROM0
 
 SpriteTable:
 	dw CloakRabbit
+	dw Slime
 
 SECTION "SpritesData", ROM0
 
@@ -46,4 +47,8 @@ CloakRabbit:
 	db 0, 0, 0, 0
 	db 8, 0, 4, 0
 	
-
+;Definition of the slime's 2 sprites 
+Slime: 
+	;	offset X, offset Y, tileID, attributes 
+	db 0, 0, 8, 0
+	db 8, 0, 10, 0

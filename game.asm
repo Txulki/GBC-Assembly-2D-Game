@@ -73,6 +73,24 @@ EntryPoint:
 	ld d, 0
 	ld e, 0
 	call SetGameObjectCollision
+	
+	;Create enemy
+	call BookGameObjectSlot 
+	push af
+	call GetGameObjectAddress 
+	ld a, 2
+	ld b, 60
+	ld c, 100
+	ld d, 1
+	
+	call NewGameObject 
+	pop af 
+	call GetGameObjectAddress 
+	ld b, 16
+	ld c, 16
+	ld d, 0
+	ld e, 0 
+	call SetGameObjectCollision 
 
 	;call BookOamSlot ;a = index, hl = mem
 	;ld [wPlayerObjectId], a ;Player object id set
@@ -113,6 +131,10 @@ EntryPoint:
     ld hl, $8000
     ld bc, PlayerAssetsEnd - PlayerAssets
 	call MemCopy ;@params de: Source, hl: Destination, bc: Length
+	
+	ld de, SlimeAssets
+	ld bc, SlimeAssetsEnd - SlimeAssets 
+	call MemCopy ;hl is already 8000 + (PlayerAssetsEnd - PlayerAssets)
 
     ; Combine flag constants defined in hardware.inc into a single value with logical ORs and load it into A
     ; Note that some of these constants (LCDC_OBJ_OFF, LCDC_WIN_OFF) are zero, but are included for clarity

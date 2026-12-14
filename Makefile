@@ -19,7 +19,8 @@ ASM_SOURCES := Game.asm \
 			   scripts/Player.asm \
 			   scripts/GameObject.asm \
 			   scripts/Sprite.asm \
-			   scripts/Renderer.asm
+			   scripts/Renderer.asm \
+			   scripts/Enemies/Slime.asm
 
 OBJECTS := $(ASM_SOURCES:.asm=.o)
 
