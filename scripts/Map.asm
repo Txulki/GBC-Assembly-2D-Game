@@ -74,59 +74,60 @@ SetupBgPalettes::
     ld a, $80
     ldh [rBCPS], a
 
-    ;Color 3: Rosa pastel (#FF9587)
-    ld a, $5F
+    ;Color 1: #774346 ;TREE
+    ld a, $0E
     ldh [rBCPD], a
-    ld a, $44
+    ld a, $21
     ldh [rBCPD], a
 	
-    ;Color 0: Miel dorada (#FFC247)
-    ld a, $1F
+	;Color 0: #B87652 ;GROUND 
+    ld a, $D7
     ldh [rBCPD], a
-    ld a, $23
+    ld a, $29
     ldh [rBCPD], a
 
-	;Color 1: Ámbar tostado (#C98235)
-    ld a, $19
+	;Color 2: #ACB965 ;LEAVES
+    ld a, $F5
     ldh [rBCPD], a
-    ld a, $1A
+    ld a, $32
     ldh [rBCPD], a
 	
-    ;Color 2: Marfil mallorn (#FFF4D6)
-    ld a, $DF
+    ;Color 2: #ACB965 ;HIGHLIGHT WHITE
+    ld a, $DE
     ldh [rBCPD], a
-    ld a, $6B
+    ld a, $4F
     ldh [rBCPD], a
 	ret
 	
 SetupObjPalettes::
-    ;Select object palette 0
+    ; Select object palette 0
     ld a, $80
     ldh [rOCPS], a
 
-    ;Color 0: Transparent (palette index 0)
+    ; Color 0: Transparent
     ld a, $00
     ldh [rOCPD], a
     ld a, $00
     ldh [rOCPD], a
 
-    ;Color 1: Ámbar tostado (#C98235)
-    ld a, $19
+    ; Color 1: #774346
+    ld a, $0E
     ldh [rOCPD], a
-    ld a, $1A
-    ldh [rOCPD], a
-
-    ;Color 2: Marfil mallorn (#FFF4D6)
-    ld a, $DF
-    ldh [rOCPD], a
-    ld a, $6B
+    ld a, $21
     ldh [rOCPD], a
 
-    ;Color 3: Rosa pastel (#FF9587)
-    ld a, $5F
+    ; Color 2: #ACB965
+    ld a, $10
     ldh [rOCPD], a
-    ld a, $44
+    ld a, $10
     ldh [rOCPD], a
+
+    ; Color 3: #F5F29E
+    ld a, $9E
+    ldh [rOCPD], a
+    ld a, $7B
+    ldh [rOCPD], a
+
     ret
 	
 ClearBGAttributes::
