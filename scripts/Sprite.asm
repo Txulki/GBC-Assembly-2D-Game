@@ -45,7 +45,7 @@ SECTION "SpritesData", ROM0
 CloakRabbit:
 	;	offsetX, offsetY, tileID, attributes
 	db 0, 0, 0, 0
-	db 8, 0, 4, 0
+	db 8, 0, 2, 0
 	
 ;Definition of the slime's 2 sprites 
 Slime: 

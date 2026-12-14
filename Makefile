@@ -63,7 +63,7 @@ resources: $(RESOURCE_FILES)
 
 $(BUILD_DIR)/%.2bpp: $(RESOURCE_DIR)/%.png
 	mkdir -p "$(dir $@)"
-	$(GFX) -u -A -T -P -O -o "$@" "$<"
+	$(GFX) -u -A -T -P -O -Z -o "$@" "$<"
 
 $(BUILD_DIR)/%.tilemap: $(RESOURCE_DIR)/%.tilemap
 	mkdir -p "$(dir $@)"
