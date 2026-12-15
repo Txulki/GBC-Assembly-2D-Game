@@ -87,14 +87,6 @@ EntryPoint:
 	ld b, 16
 	ld c, 16
 	call SetGameObjectCollision 
-
-	;call BookOamSlot ;a = index, hl = mem
-	;ld [wPlayerObjectId], a ;Player object id set
-	
-	;ld b, 60 
-	;ld c, 100
-	;ld d, 0
-	;call NewShadowObject 
 	
 	call LoadTilemap
 	call SetScroll
@@ -122,7 +114,6 @@ EntryPoint:
 ;---------------
 ;LOAD OBJ IMAGE
 ;---------------
-    ; Copy the paddle tile
     ld de, PlayerAssets
     ld hl, $8000
     ld bc, PlayerAssetsEnd - PlayerAssets
@@ -132,10 +123,10 @@ EntryPoint:
 	ld bc, SlimeAssetsEnd - SlimeAssets 
 	call MemCopy ;hl is already 8000 + (PlayerAssetsEnd - PlayerAssets)
 
-    ; Combine flag constants defined in hardware.inc into a single value with logical ORs and load it into A
-    ; Note that some of these constants (LCDC_OBJ_OFF, LCDC_WIN_OFF) are zero, but are included for clarity
+    ;Combine flag constants defined in hardware.inc into a single value with logical ORs and load it into A
+    ;Note that some of these constants (LCDC_OBJ_OFF, LCDC_WIN_OFF) are zero, but are included for clarity
     ld a, LCDC_ON | LCDC_BG_ON | LCDC_OBJ_ON | LCDC_WIN_OFF | LCDC_OBJ_16
-    ldh [rLCDC], a      ; Enable and configure the LCD to show the background
+    ldh [rLCDC], a      ;Enable and configure the LCD to show the background
 	
 	;Initialize display registers
 	ld a, %11100100

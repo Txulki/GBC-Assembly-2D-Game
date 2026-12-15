@@ -375,6 +375,90 @@ GameObject_ResolveObjectOverlaps::
 ;@param a: Index of self
 ;@param b: Index of other
 GameObject_OverlapGivenTwoObjects::
+
+	;Get self address 
+	call GetGameObjectAddress 
+	ld d, h
+	ld e, l
+	;de is GameObject A's memory address 
 	
+	push de
+	ld a, b 
+	call GetGameObjectAddress 
+	pop de 
+	;hl is GameObject B's memory address 
+	
+	
+	;de -> A's address 
+	;hl -> B's address
+	
+	;Check overlap in X axis
+.overlapX:
+	
+	;------
+	;Obtain position and position + width of both GameObjects 
+	;------
+	
+	push hl 
+	;Get B's position + width 
+	ld a, [hli] ;position x addr 
+	ld b, a  ;b = position x 
+	inc hl
+	inc hl 
+	inc hl ;width addr
+	ld a, [hl]
+	add a, b 
+	ld c, a ;c = position + width 
+	
+	;	b = position x
+	;	c = position x + width 
+	
+	;Get A's position 
+	
+	push de 
+	;A's address into hl 
+	ld h, d 
+	ld l, e
+	
+	ld a, [hli] ;position x addr 
+	ld d, a  ;d = position x
+	inc hl 
+	inc hl 
+	inc hl 
+	ld a, [hl] 
+	add a, d 
+	ld e, a ;e = position x + width 
+	
+	;	d = position x 
+	;	e = position x + width 
+	
+	;------
+	;Check Overlap X 
+	;------
+	
+	;b = other.position.x 
+	;c = other.position.x + other.width 
+	;d = self.position.x
+	;e = self.position.x + self.width 
+	
+	; First check 
+	; Check that self is to the left of other's right border 
+	; d < c (self.position.x < other.position.x + other.width)
+	ld a, d 
+	cp c 
+	jr c, .endOverlapCheck
+	
+	
+	;Second Check
+	;check that self is to the right of other's left border 
+	; b (other.position.x) < e (self.position.x + self.width)
+	ld a, e 
+	cp b 
+	jr c, .endOverlapCheck
+	
+	
+	.endOverlapCheck 
+	pop de 
+	pop hl 
 
 	ret
