@@ -9,9 +9,11 @@ DEF GAMEOBJ_COUNT 		EQU 2 ;Amount of sprites
 DEF GAMEOBJ_SPRITE_ID	EQU 3 ;Tile IDs
 DEF GAMEOBJ_WIDTH		EQU 4 ;Gameobject width for collisions
 DEF GAMEOBJ_HEIGHT		EQU 5 ;Gameobject height for collisions
-DEF GAMEOBJ_OFFSET_X	EQU 6 ;Gameobject offset for collisions X 
-DEF GAMEOBJ_OFFSET_Y 	EQU 7 ;Gameobject offset for collisions Y
-DEF GAMEOBJ_SIZE		EQU 8 ;Size in bytes of a GameObject 
+DEF GAMEOBJ_KNOCKBACK_TIMER	EQU 6 ;Gameobject offset for collisions X 
+DEF GAMEOBJ_KNOCK_V_X 	EQU 7; Gameobject offset for collisions Y
+DEF GAMEOBJ_KNOCK_V_Y 	EQU 8
+
+DEF GAMEOBJ_SIZE		EQU 16 ;Size in bytes of a GameObject 
 
 DEF MAX_GAMEOBJECTS 	EQU 16 
 
@@ -42,7 +44,7 @@ BookGameObjectSlot::
 	ld c, 0
 	ld hl, wGameObjectSlots 
 .findLoop:
-	;Check next bit 
+	;Check next byte
 	ld a, [hli]
 	or a
 	jr z, .found 
@@ -72,6 +74,7 @@ GetGameObjectAddress::
 	ld hl, wGameObjects ;Load start of GameObjectSlots
 	add a      
 	add a     
+	add a
 	add a 
 	ld d, 0
 	ld e, a  
@@ -111,8 +114,6 @@ NewGameObject::
 ;@params hl: address 
 ;@params b: width X
 ;@params c: width Y
-;@params d: offset X 
-;@params e: offset Y
 SetGameObjectCollision::
 	inc hl 
 	inc hl
@@ -122,10 +123,6 @@ SetGameObjectCollision::
 	ld a, b 
 	ld [hli], a
 	ld a, c 
-	ld [hli], a
-	ld a, d 
-	ld [hli], a 
-	ld a, e 
 	ld [hli], a
 	ret
 	
@@ -180,7 +177,7 @@ GameObject_MoveXWithCollisionFromAddress::
 	jr nz, .SkipWidth
 	
 	;Width
-	ld a, [hli]
+	ld a, [hl]
 	dec a 
 	add a, b
 	ld b, a
@@ -189,6 +186,7 @@ GameObject_MoveXWithCollisionFromAddress::
 	
 	;Second check (Adds height for the other corner)
 	;Height 
+	inc hl
 	ld a, [hli] 
 	dec a 
 	add a, c 
@@ -199,7 +197,7 @@ GameObject_MoveXWithCollisionFromAddress::
 	jr z, .doNotMove 
 	cp 161
 	jr z, .doNotMove
-
+ 
 	push de 
 	call Map_GetTileAddrFromPos
 	pop de 
@@ -217,6 +215,11 @@ GameObject_MoveXWithCollisionFromAddress::
 	ld a, [hl]
 	cp 0 
 	jr nz, .doNotMove 
+	
+	;GAME OBJECT COLLISION
+	;Checked. Now we have to check for the collision with another game object:
+	
+	
 
 .move:
 	;Move 
@@ -248,10 +251,11 @@ GameObject_MoveYWithCollisionFromAddress::
 	;bc are the parameters X and Y to obtain the tile address 
 	ld e, b 
 	
+	push hl 
+		
 	;Load the X position we are in 
 	ld a, [hli] 
 	ld b, a 
-	push hl 
 	
 	;Load the Y position we are moving to
 	ld a, [hli]
@@ -308,13 +312,11 @@ GameObject_MoveYWithCollisionFromAddress::
 	ld a, [hl]
 	cp 0 
 	jr nz, .doNotMove 
-	
-
-
 
 .move:
-	;Move 
 	pop hl ;Recover the GameObject address
+
+	inc hl ;Increase for height 
 	ld a, [hl]
 	add e 
 	ld [hl], a 
@@ -332,3 +334,47 @@ GameObject_MoveYWithCollisionFromID::
 	call GetGameObjectAddress 
 	call GameObject_MoveYWithCollisionFromAddress 
 	ret 
+	
+;Checks the overlap between GameObject's collision boxes
+;@param a: GameObject ID to collide 
+GameObject_ResolveObjectOverlaps::
+	ld c, a; Load the GameObject ID to collide in c
+	ld b, 0 
+	ld hl, wGameObjectSlots 
+.gameObjectLoop: 
+	ld a, [hli] ;Check if the current index is a GameObject 
+	cp 0 
+	jr z, .continue ;Retry
+	
+	;self-check
+	ld a, c 
+	cp b 
+	jr z, .continue ;Do not overlap with self
+
+	push hl 
+	push bc 
+	
+	;Check the overlap with this object
+	ld a, c ;Get index of self back into a 
+	;a is index of self
+	;b is index of other 
+	call GameObject_OverlapGivenTwoObjects
+	
+	pop bc 
+	pop hl 
+		
+	
+.continue:
+	inc b 
+	ld a, b
+	cp MAX_GAMEOBJECTS
+	jr nz, .gameObjectLoop
+	ret 
+	
+;Checks the overlap between GameObject with index A and index B
+;@param a: Index of self
+;@param b: Index of other
+GameObject_OverlapGivenTwoObjects::
+	
+
+	ret

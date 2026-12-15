@@ -89,7 +89,8 @@ CollisionCheck:
 	call GameObject_MoveYWithCollisionFromID
 	pop de 
 	pop bc
-	
+
+
 EndVBlankHandler:
 	ld a, HIGH(wShadowOAM)
 	call hOAMDMA

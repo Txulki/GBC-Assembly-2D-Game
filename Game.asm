@@ -68,10 +68,8 @@ EntryPoint:
 	
 	ld a, [wPlayerObjectId]
 	call GetGameObjectAddress
-	ld b, 16
+	ld b, 15
 	ld c, 14
-	ld d, 0
-	ld e, 0
 	call SetGameObjectCollision
 	
 	;Create enemy
@@ -88,8 +86,6 @@ EntryPoint:
 	call GetGameObjectAddress 
 	ld b, 16
 	ld c, 16
-	ld d, 0
-	ld e, 0 
 	call SetGameObjectCollision 
 
 	;call BookOamSlot ;a = index, hl = mem
@@ -153,6 +149,11 @@ EntryPoint:
 LoopForever:
 	halt
 	
-	;Render GameObjects 
+	;Resolve object overlaps with the player
+	ld a, [wPlayerObjectId]
+	call GameObject_ResolveObjectOverlaps
+	
+	;Render GameObjects  
 	call RenderGameObjects 
+	
 	jr LoopForever
