@@ -262,13 +262,15 @@ GameObject_MoveYWithCollisionFromAddress::
 	;Load width afterwards and height. Add them to b and c 
 	inc hl 
 	inc hl 
+	
 
 	ld a, e
 	bit 7, a
 	jr nz, .SkipHeight
 	
 	;Height 
-	ld a, [hli] 
+	inc hl 
+	ld a, [hl] 
 	dec a 
 	add a, c 
 	ld c, a 

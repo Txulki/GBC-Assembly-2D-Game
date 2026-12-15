@@ -61,15 +61,35 @@ all: $(ROM)
 
 resources: $(RESOURCE_FILES)
 
-$(BUILD_DIR)/%.2bpp: $(RESOURCE_DIR)/%.png
+# ==========================================
+# Player graphics
+# ==========================================
+
+$(BUILD_DIR)/Objects/Player/%.2bpp: $(RESOURCE_DIR)/Objects/Player/%.png
 	mkdir -p "$(dir $@)"
 	$(GFX) -u -A -T -P -O -Z -o "$@" "$<"
 
-$(BUILD_DIR)/%.tilemap: $(RESOURCE_DIR)/%.tilemap
+# ==========================================
+# Enemy graphics
+# ==========================================
+
+$(BUILD_DIR)/Objects/Enemies/%.2bpp: $(RESOURCE_DIR)/Objects/Enemies/%.png
+	mkdir -p "$(dir $@)"
+	$(GFX) -u -A -T -P -O -Z -o "$@" "$<"
+
+# ==========================================
+# Map graphics
+# ==========================================
+
+$(BUILD_DIR)/Map/%.2bpp: $(RESOURCE_DIR)/Map/%.png
+	mkdir -p "$(dir $@)"
+	$(GFX) -u -A -T -P -O -o "$@" "$<"
+	
+$(BUILD_DIR)/Map/%.tilemap: $(RESOURCE_DIR)/Map/%.tilemap
 	mkdir -p "$(dir $@)"
 	cp "$<" "$@"
 
-$(BUILD_DIR)/%.attrmap: $(RESOURCE_DIR)/%.attrmap
+$(BUILD_DIR)/Map/%.attrmap: $(RESOURCE_DIR)/Map/%.attrmap
 	mkdir -p "$(dir $@)"
 	cp "$<" "$@"
 

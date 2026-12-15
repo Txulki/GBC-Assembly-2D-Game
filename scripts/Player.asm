@@ -8,5 +8,5 @@ SECTION "PlayerVariables", WRAM0
 SECTION "PlayerGraphics", ROM0
 	
 PlayerAssets::
-	incbin "build/resources/CharacterSamples.2bpp"
+	incbin "build/resources/Objects/Player/CharacterSamples.2bpp"
 PlayerAssetsEnd::

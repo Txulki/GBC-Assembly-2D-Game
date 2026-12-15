@@ -69,7 +69,7 @@ EntryPoint:
 	ld a, [wPlayerObjectId]
 	call GetGameObjectAddress
 	ld b, 16
-	ld c, 16 
+	ld c, 14
 	ld d, 0
 	ld e, 0
 	call SetGameObjectCollision
@@ -79,8 +79,8 @@ EntryPoint:
 	push af
 	call GetGameObjectAddress 
 	ld a, 2
-	ld b, 60
-	ld c, 100
+	ld b, 50
+	ld c, 80
 	ld d, 1
 	
 	call NewGameObject 

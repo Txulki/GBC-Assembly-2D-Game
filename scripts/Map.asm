@@ -73,26 +73,36 @@ SetupBgPalettes::
     ;Select background palette 0
     ld a, $80
     ldh [rBCPS], a
-
-    ;Color 1: #774346 ;TREE
+	
+	;Color 0 is a dark brown
+	;Color 1 is a brown 
+	;Color 2 is a kinda light green
+	;Color 3 is a white
+	;Darkest --> Brightest
+	
+	;Tree
+    ;Color 0: #774346 
     ld a, $0E
     ldh [rBCPD], a
     ld a, $21
     ldh [rBCPD], a
 	
-	;Color 0: #B87652 ;GROUND 
+	;Ground
+	;Color 1: #B87652 
     ld a, $D7
     ldh [rBCPD], a
     ld a, $29
     ldh [rBCPD], a
 
-	;Color 2: #ACB965 ;LEAVES
+	;Leaves
+	;Color 2: #ACB965 
     ld a, $F5
     ldh [rBCPD], a
     ld a, $32
     ldh [rBCPD], a
 	
-    ;Color 2: #ACB965 ;HIGHLIGHT WHITE
+	;White highlight
+    ;Color 3: #ACB965
     ld a, $DE
     ldh [rBCPD], a
     ld a, $4F
@@ -104,10 +114,10 @@ SetupObjPalettes::
     ld a, $80
     ldh [rOCPS], a
 
-    ; Color 0: Transparent
-    ld a, $00
+    ;Color 0: Transparent
+    ld a, $D7
     ldh [rOCPD], a
-    ld a, $00
+    ld a, $29
     ldh [rOCPD], a
 
     ; Color 1: #774346
@@ -116,13 +126,19 @@ SetupObjPalettes::
     ld a, $21
     ldh [rOCPD], a
 
-    ; Color 2: #ACB965
-    ld a, $10
+    ; Color 2:
+    ;ld a, $10
+    ;ldh [rOCPD], a
+    ;ld a, $10
+    ;ldh [rOCPD], a
+	
+	;Green
+	ld a, $F5
     ldh [rOCPD], a
-    ld a, $10
+    ld a, $32
     ldh [rOCPD], a
 
-    ; Color 3: #F5F29E
+    ; Color 3:
     ld a, $9E
     ldh [rOCPD], a
     ld a, $7B
@@ -160,11 +176,11 @@ SECTION "MapGraphics", ROM0
 
 ;Definition of the tile
 TileData::
-	incbin "build/resources/ForestGBC.2bpp"
+	incbin "build/resources/Map/ForestTileset.2bpp"
 .end::
 
 TilemapData::
-	incbin "build/resources/Forest01.tilemap"
+	incbin "build/resources/Map/Forest01.tilemap"
 TilemapDataEnd::
 
 
